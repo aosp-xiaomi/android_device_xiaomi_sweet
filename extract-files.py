@@ -26,6 +26,7 @@ from extract_utils.utils import (
 )
 
 namespace_imports = [
+    'device/xiaomi/sweet',
     'hardware/qcom-caf/sm8150',
     'hardware/xiaomi',
     'vendor/qcom/opensource/display',
@@ -84,6 +85,14 @@ blob_fixups: blob_fixups_user_type = {
         .clear_symbol_version('AHardwareBuffer_lock')
         .clear_symbol_version('AHardwareBuffer_release')
         .clear_symbol_version('AHardwareBuffer_unlock'),
+    ('vendor/lib64/libarcsoft_dualcam_refocus_rear_t.so', 'vendor/lib64/libmpbase.so'): blob_fixup()
+        .binary_regex_replace(b'\x00malloc\x00', b'\x00Malloc\x00')
+        .binary_regex_replace(b'\x00calloc\x00', b'\x00Calloc\x00')
+        .binary_regex_replace(b'\x00realloc\x00', b'\x00Realloc\x00')
+        .clear_symbol_version('Malloc')
+        .clear_symbol_version('Calloc')
+        .clear_symbol_version('Realloc')
+        .add_needed('libarcsoft_shim.so'),
     ('vendor/lib64/libarcsoft_hta.so', 'vendor/lib64/libarcsoft_super_night_raw.so', 'vendor/lib64/libhvx_interface.so', 'vendor/lib64/libmialgo_rfs.so'): blob_fixup()
         .clear_symbol_version('remote_handle_close')
         .clear_symbol_version('remote_handle_invoke')

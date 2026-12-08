@@ -1,0 +1,10 @@
+//
+// SPDX-FileCopyrightText: 2026 The PixelOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_library_shared {
+    name: "libarcsoft_shim",
+    srcs: ["libarcsoft_shim.c"],
+    vendor: true,
+}
